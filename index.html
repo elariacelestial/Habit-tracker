@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habit Flow</title>
+    <meta
+      name="description"
+      content="A beautiful habit tracker that helps you build consistent routines."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-blur bg-blur-one"></div>
+    <div class="bg-blur bg-blur-two"></div>
+
+    <main class="shell">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">Habit Flow</p>
+          <h1>Build habits that actually stick.</h1>
+          <p class="lede">
+            Track your routines, celebrate streaks, and keep your goals visible in one calm,
+            beautiful space.
+          </p>
+        </div>
+        <button class="primary-button" id="openModalButton">+ New habit</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Habit overview">
+        <article class="stat-card card">
+          <span class="stat-label">Today</span>
+          <strong id="todaySummary">0 of 0 complete</strong>
+          <p id="todayHint">Start with one small habit.</p>
+        </article>
+        <article class="stat-card card">
+          <span class="stat-label">Best streak</span>
+          <strong id="bestStreak">0 days</strong>
+          <p>Consistency builds momentum.</p>
+        </article>
+        <article class="stat-card card">
+          <span class="stat-label">Active habits</span>
+          <strong id="activeHabits">0</strong>
+          <p>Keep the list focused and realistic.</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <section class="card list-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Your habits</p>
+              <h2>Today’s checklist</h2>
+            </div>
+            <div class="panel-meta" id="dateLabel"></div>
+          </div>
+          <div id="habitList" class="habit-list"></div>
+          <div id="emptyState" class="empty-state hidden">
+            <h3>No habits yet</h3>
+            <p>Add your first habit and start building a routine today.</p>
+          </div>
+        </section>
+
+        <aside class="card focus-panel">
+          <div class="panel-head stacked">
+            <div>
+              <p class="eyebrow">Focus</p>
+              <h2>Why it matters</h2>
+            </div>
+          </div>
+          <div class="focus-box">
+            <p id="focusQuote">
+              Tiny actions done daily become a life you can trust.
+            </p>
+          </div>
+          <div class="mini-card">
+            <span class="stat-label">Tip</span>
+            <p>Keep habits simple enough to do on your worst day.</p>
+          </div>
+          <div class="mini-card">
+            <span class="stat-label">Win of the day</span>
+            <p id="winMessage">Complete your first habit to unlock momentum.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="modalBackdrop" aria-hidden="true">
+      <div class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="panel-head stacked">
+          <div>
+            <p class="eyebrow">New habit</p>
+            <h2 id="modalTitle">Create a habit</h2>
+          </div>
+          <button class="icon-button" id="closeModalButton" aria-label="Close form">×</button>
+        </div>
+
+        <form id="habitForm" class="habit-form">
+          <label>
+            <span>Habit name</span>
+            <input name="name" type="text" placeholder="Drink water" maxlength="40" required />
+          </label>
+          <label>
+            <span>Category</span>
+            <input name="category" type="text" placeholder="Health" maxlength="20" required />
+          </label>
+          <label>
+            <span>Color</span>
+            <select name="color">
+              <option value="#8b5cf6">Purple glow</option>
+              <option value="#06b6d4">Ocean blue</option>
+              <option value="#f97316">Sunset orange</option>
+              <option value="#22c55e">Fresh green</option>
+              <option value="#e879f9">Pink aura</option>
+            </select>
+          </label>
+          <label>
+            <span>Goal note</span>
+            <textarea
+              name="goal"
+              rows="3"
+              placeholder="Why this habit matters to you"
+              maxlength="120"
+              required
+            ></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="cancelButton">Cancel</button>
+            <button type="submit" class="primary-button">Save habit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <template id="habitTemplate">
+      <article class="habit-card">
+        <div class="habit-card__top">
+          <div class="habit-card__badge"></div>
+          <button class="ghost-button habit-delete" type="button">Delete</button>
+        </div>
+        <div class="habit-card__body">
+          <div>
+            <h3 class="habit-name"></h3>
+            <p class="habit-category"></p>
+          </div>
+          <p class="habit-goal"></p>
+        </div>
+        <div class="habit-card__bottom">
+          <div>
+            <span class="stat-label">Streak</span>
+            <strong class="habit-streak"></strong>
+          </div>
+          <button class="toggle-button" type="button"></button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
