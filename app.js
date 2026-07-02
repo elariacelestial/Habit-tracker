@@ -66,6 +66,12 @@ modalBackdrop.addEventListener('click', (event) => {
   }
 });
 
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !modalBackdrop.classList.contains('hidden')) {
+    closeModal();
+  }
+});
+
 habitForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const formData = new FormData(habitForm);
